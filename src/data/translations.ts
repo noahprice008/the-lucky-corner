@@ -308,6 +308,15 @@ export const copy = {
   inventoryNoMatch: ["לא נמצאו שורות מתאימות", "No matching rows were found"],
   noResults: ["לא נמצאו מוצרים", "No products found"],
   introSmall: ["הדברים הטובים נמצאים ממש מעבר לפינה", "Good things are just around the corner"],
+  share: ["שיתוף הדף", "Share this page"],
+  shareMenu: ["אפשרויות שיתוף", "Share options"],
+  copyLink: ["העתקת קישור", "Copy link"],
+  linkCopied: ["הקישור הועתק", "Link copied"],
+  shareWhatsApp: ["וואטסאפ", "WhatsApp"],
+  shareEmail: ["דוא״ל", "Email"],
+  shareFacebook: ["פייסבוק", "Facebook"],
+  shareX: ["X", "X"],
+  shareLinkedIn: ["לינקדאין", "LinkedIn"],
 } as const satisfies Record<string, Bilingual>;
 export type CopyKey = keyof typeof copy;
 export const categoryText: Bilingual[] = [

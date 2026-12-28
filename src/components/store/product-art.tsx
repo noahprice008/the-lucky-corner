@@ -171,6 +171,8 @@ export function ProductImage({ product, className }: { product: Product; classNa
       <img
         src={product.image}
         alt=""
+        width={400}
+        height={400}
         loading="lazy"
         decoding="async"
         className={className ?? "product-photo"}

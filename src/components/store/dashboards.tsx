@@ -10,7 +10,7 @@ import { InventoryManager } from "./inventory-admin";
 import { InboxPanel } from "./inbox";
 import { products, kpis } from "@/data/mock";
 import { localDate } from "@/data/slots";
-import { LOGO_URL } from "@/lib/brand";
+import { LOGO_PNG_URL, LOGO_SRCSET } from "@/lib/brand";
 export function OwnerPage() {
   return (
     <RoleGate role="owner">
@@ -152,7 +152,7 @@ function StaffDashboard() {
         </div>
       </div>
       <div className="print-only print-heading">
-        <img src={LOGO_URL} alt={t("brand")} />
+        <img src={LOGO_PNG_URL} srcSet={LOGO_SRCSET} sizes="60px" width={60} height={52} alt={t("brand")} decoding="async" />
         <h1>{t("brand")}</h1>
         <p>
           {t("tagline")} · {t("pickup")}

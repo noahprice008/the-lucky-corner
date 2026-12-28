@@ -23,7 +23,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { languages, langInfo } from "@/data/languages";
 import { translatePair } from "@/data/lang";
-import { LOGO_URL } from "@/lib/brand";
+import { LOGO_PNG_URL, LOGO_SRCSET } from "@/lib/brand";
+import { QuickShare } from "./quick-share";
 import { copy, type CopyKey, type Lang, type Bilingual } from "@/data/translations";
 import {
   products,
@@ -282,7 +283,10 @@ export function StoreShell({ children }: { children: ReactNode }) {
       <header className="store-header">
         <div className="header-inner">
           <Link to="/" className="brand-link">
-            <img className="brand-logo" src={LOGO_URL} alt={t("brand")} />
+            <picture>
+              <source type="image/webp" srcSet={LOGO_SRCSET} sizes="80px" />
+              <img className="brand-logo" src={LOGO_PNG_URL} srcSet={LOGO_SRCSET} sizes="80px" width={80} height={68} alt={t("brand")} decoding="async" />
+            </picture>
             <div className="min-w-0">
               <div className="brand-title">{t("brand")}</div>
               <div className="brand-tagline">{t("tagline")}</div>
@@ -316,6 +320,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
+            <QuickShare />
             <Button asChild variant="ghost" size="icon" className="header-account">
               <Link to="/account" aria-label={t("account")}>
                 <UserRound />
