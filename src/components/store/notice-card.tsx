@@ -7,7 +7,7 @@ export function NoticeCard({ notice, featured = false }: { notice: Notice; featu
   const { t, tr } = useStore();
   return (
     <article className={`notice-card${featured ? " notice-featured" : ""}${notice.image ? " has-photo" : ""}`}>
-      {notice.image && <img className="notice-photo" src={notice.image} alt="" loading="lazy" />}
+      {notice.image && <img className="notice-photo" src={notice.image} alt="" width={640} height={150} loading="lazy" decoding="async" />}
       <div className="notice-body">
         <div className="notice-badges">
           <span className="notice-type">{t(notice.type)}</span>

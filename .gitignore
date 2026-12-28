@@ -20,6 +20,9 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Downloaded at build by scripts/fetch-product-images.mjs
+public/images/products/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

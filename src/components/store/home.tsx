@@ -1,7 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ShoppingBasket, Sparkles, LockKeyhole, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CELLAR_URL, GROCERIES_URL, LOGO_URL, STORE_BG_URL } from "@/lib/brand";
+import {
+  CELLAR_SRCSET,
+  CELLAR_URL,
+  GROCERIES_SRCSET,
+  GROCERIES_URL,
+  LOGO_PNG_URL,
+  LOGO_SRCSET,
+  STORE_BG_SRCSET,
+  STORE_BG_URL,
+} from "@/lib/brand";
 import { products, categories, livePosts } from "@/data/mock";
 import { localDate } from "@/data/slots";
 import { NoticeCard } from "./notice-card";
@@ -13,7 +22,17 @@ export function Gateways() {
   return (
     <div className="gateways">
       <Link to="/shop" className="gateway">
-        <img src={GROCERIES_URL} className="gateway-img" alt="" />
+        <img
+          src={GROCERIES_URL}
+          srcSet={GROCERIES_SRCSET}
+          sizes="(max-width: 760px) 34vw, 20vw"
+          className="gateway-img"
+          alt=""
+          width={1000}
+          height={640}
+          loading="lazy"
+          decoding="async"
+        />
         <div className="gateway-copy">
           <h2>{t("market")}</h2>
           <p>{t("marketDesc")}</p>
@@ -24,7 +43,17 @@ export function Gateways() {
         </div>
       </Link>
       <Link to="/cellar" className="gateway adult-gateway">
-        <img src={CELLAR_URL} className="gateway-img" alt="" />
+        <img
+          src={CELLAR_URL}
+          srcSet={CELLAR_SRCSET}
+          sizes="(max-width: 760px) 34vw, 20vw"
+          className="gateway-img"
+          alt=""
+          width={1000}
+          height={640}
+          loading="lazy"
+          decoding="async"
+        />
         <div className="gateway-copy">
           <span className="adult-tag">
             <LockKeyhole size={12} />
@@ -48,7 +77,17 @@ export function HomePage() {
   return (
     <main className="page-width home-content">
       <section className="hero">
-        <img src={STORE_BG_URL} className="hero-photo" alt="" />
+        <img
+          src={STORE_BG_URL}
+          srcSet={STORE_BG_SRCSET}
+          sizes="100vw"
+          className="hero-photo"
+          alt=""
+          width={1280}
+          height={720}
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="hero-copy">
           <div className="hero-eyebrow">
             <Sparkles size={15} />
@@ -170,7 +209,19 @@ export function EntryPage() {
   return (
     <main className="page-width page-body">
       <div className="entry-panel">
-        <img src={LOGO_URL} className="entry-logo" alt={t("brand")} />
+        <picture>
+          <source type="image/webp" srcSet={LOGO_SRCSET} sizes="175px" />
+          <img
+            src={LOGO_PNG_URL}
+            srcSet={LOGO_SRCSET}
+            sizes="175px"
+            className="entry-logo"
+            alt={t("brand")}
+            width={175}
+            height={150}
+            decoding="async"
+          />
+        </picture>
         <p className="section-eyebrow">{t("introSmall")}</p>
         <h1>{t("brand")}</h1>
         <p className="text-muted-foreground">{t("welcomeText")}</p>

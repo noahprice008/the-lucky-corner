@@ -16,7 +16,7 @@ import { useStore, DirectionArrow } from "./context";
 import { NoticeCard } from "./notice-card";
 import { livePosts } from "@/data/mock";
 import { localDate } from "@/data/slots";
-import { CELLAR_URL, GROCERIES_URL } from "@/lib/brand";
+import { CELLAR_SRCSET, CELLAR_URL, GROCERIES_SRCSET, GROCERIES_URL } from "@/lib/brand";
 export function NoticesPage() {
   const { t, tr, notices, toast } = useStore();
   const [filter, setFilter] = useState("all");
@@ -96,7 +96,12 @@ export function PromotionsPage() {
       <section className="promotion-feature">
         <img
           src={slide === 2 ? CELLAR_URL : GROCERIES_URL}
+          srcSet={slide === 2 ? CELLAR_SRCSET : GROCERIES_SRCSET}
+          sizes="(max-width: 760px) 100vw, 1136px"
           alt={t(slide === 2 ? "cellar" : "market")}
+          width={1000}
+          height={640}
+          decoding="async"
         />
         <div className="promotion-copy">
           <span className="adult-tag">

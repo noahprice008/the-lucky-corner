@@ -6,3 +6,4 @@
 - Required GitHub secrets: `VPS_HOST`, `VPS_USER` (`deploy`), `VPS_SSH_KEY` (private key for that user), optional `VPS_PORT`.
 - Service file: `deploy/luckycorner.service` (copy to `/etc/systemd/system/`).
 - Logs: `sudo journalctl -u luckycorner -f`
+- Caching: the Node app sends week-long `Cache-Control` for `/images/*`, logos, icons, and `/og-image.jpg`, immutable caching for hashed `/assets/*`, and `no-cache` for HTML. Keep Caddy `encode gzip zstd` in front of the app and pass those cache headers through. Do not gzip again inside the Node process.
